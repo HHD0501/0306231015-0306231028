@@ -1,0 +1,70 @@
+CREATE DATABASE QuanLySinhVien
+USE QuanLySinhVien
+GO
+-- Bảng TaiKhoan
+CREATE TABLE TaiKhoan (
+    ten_dang_nhap VARCHAR(50) NOT NULL,
+    mat_khau VARCHAR(255) NOT NULL,
+)
+CREATE TABLE SinhVien (
+    ma_sinh_vien INT PRIMARY KEY,
+    ten_sinh_vien NVARCHAR(100) NOT NULL,
+    ngay_sinh DATE NOT NULL,
+    dia_chi NVARCHAR(255) NOT NULL,
+    so_dien_thoai VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    nien_khoa VARCHAR(50) NOT NULL,
+    lop_hoc VARCHAR(50) NOT NULL
+);
+
+-- Bảng GiaoVien
+CREATE TABLE GiaoVien (
+    ma_giao_vien INT PRIMARY KEY,
+    ten_giao_vien NVARCHAR(100) NOT NULL,
+    ngay_sinh DATE NOT NULL,
+    dia_chi NVARCHAR(255) NOT NULL,
+    so_dien_thoai VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    khoa NVARCHAR(100) NOT NULL,
+    trinh_do VARCHAR(100) NOT NULL
+);
+
+-- Bảng GiaoVu
+CREATE TABLE GiaoVu (
+    ma_giao_vu INT  PRIMARY KEY,
+    ten_giao_vu NVARCHAR(100) NOT NULL,
+    ngay_sinh DATE NOT NULL,
+    dia_chi NVARCHAR(255) NOT NULL,
+    so_dien_thoai VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phong_ban NVARCHAR(100) NOT NULL
+);
+
+-- Bảng MonHoc
+CREATE TABLE MonHoc (
+    ma_mon_hoc INT PRIMARY KEY,
+    ten_mon_hoc NVARCHAR(100) NOT NULL,
+    ma_khoa VARCHAR(50) NOT NULL,
+    so_tin_chi INT NOT NULL
+);
+
+-- Bảng LopHoc
+CREATE TABLE LopHoc (
+    ma_lop_hoc INT PRIMARY KEY,
+    ten_lop_hoc VARCHAR(100) NOT NULL,
+    ma_mon_hoc INT,
+    ma_giao_vien INT,
+    FOREIGN KEY (ma_mon_hoc) REFERENCES MonHoc(ma_mon_hoc),
+    FOREIGN KEY (ma_giao_vien) REFERENCES GiaoVien(ma_giao_vien)
+);
+
+-- Bảng DiemThi
+CREATE TABLE DiemThi (
+    ma_diem_thi INT  PRIMARY KEY,
+    ma_sinh_vien INT,
+    ma_mon_hoc INT,
+    diem FLOAT NOT NULL,
+    ngay_thi DATE NOT NULL,
+    FOREIGN KEY (ma_sinh_vien) REFERENCES SinhVien(ma_sinh_vien),
+    FOREIGN KEY (ma_mon_hoc) REFERENCES MonHoc(ma_mon_hoc)
+);
